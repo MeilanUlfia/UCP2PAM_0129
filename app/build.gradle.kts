@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    // [P9] #PLUGIN SERIALIZATION : agar @Serializable bisa dipakai
+    // Agar @Serializable bisa dipakai
     alias(libs.plugins.kotlin.serialization)
 }
 
@@ -19,6 +19,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Alamat backend (10.0.2.2 = localhost laptop dari emulator)
+        buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:3000/api/v1/\"")
     }
 
     buildTypes {
@@ -34,11 +37,13 @@ android {
     }
     buildFeatures {
         compose = true
+        // Membuat class BuildConfig agar BASE_URL bisa dipakai di kode
+        buildConfig = true
     }
 }
 
 dependencies {
-    // #COMPOSE DASAR
+    // Compose dasar
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
@@ -48,21 +53,21 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
-    // [P7/P9] #VIEWMODEL & NAVIGASI
+    // ViewModel dan navigasi
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.navigation.compose)
 
-    // [P9] #RETROFIT & SERIALIZATION (untuk memanggil API)
+    // Retrofit dan serialization (untuk memanggil API)
     implementation(libs.retrofit.serialization)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
 
-    // [P9] #ICON
+    // Icon
     implementation(libs.androidx.compose.material.icons.core)
 
-    // #TESTING
+    // Testing
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
