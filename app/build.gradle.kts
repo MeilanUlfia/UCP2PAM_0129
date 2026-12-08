@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    // [P9] #PLUGIN SERIALIZATION : agar @Serializable bisa dipakai
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
