@@ -19,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -43,6 +44,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun LoginScreen(
     navigateToHome: () -> Unit,
+    navigateToRegister: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: LoginViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -68,6 +70,7 @@ fun LoginScreen(
                     }
                 }
             },
+            onRegisterClick = navigateToRegister,
             modifier = Modifier
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
@@ -83,6 +86,7 @@ fun LoginBody(
     statusLogin: StatusLogin,
     onLoginValueChange: (DetailLogin) -> Unit,
     onLoginClick: () -> Unit,
+    onRegisterClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -133,6 +137,11 @@ fun LoginBody(
             } else {
                 Text(stringResource(R.string.btn_login))
             }
+        }
+
+        // Pindah ke halaman registrasi
+        TextButton(onClick = onRegisterClick) {
+            Text(stringResource(R.string.belum_punya_akun))
         }
     }
 }
