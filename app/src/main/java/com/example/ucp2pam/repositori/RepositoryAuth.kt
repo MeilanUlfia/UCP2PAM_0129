@@ -3,10 +3,13 @@ package com.example.ucp2pam.repositori
 import com.example.ucp2pam.apiservice.ServiceApiAuth
 import com.example.ucp2pam.modeldata.LoginRequest
 import com.example.ucp2pam.modeldata.LoginResponse
+import com.example.ucp2pam.modeldata.RegisterRequest
+import com.example.ucp2pam.modeldata.RegisterResponse
 import retrofit2.Response
 
 interface RepositoryAuth {
     suspend fun login(email: String, password: String): Response<LoginResponse>
+    suspend fun register(username: String, email: String, password: String): Response<RegisterResponse>
 }
 
 class JaringanRepositoryAuth(
@@ -23,4 +26,13 @@ class JaringanRepositoryAuth(
         }
         return respon
     }
+
+    override suspend fun register(
+        username: String,
+        email: String,
+        password: String
+    ): Response<RegisterResponse> =
+        serviceApiAuth.register(
+            RegisterRequest(username = username, email = email, password = password)
+        )
 }
