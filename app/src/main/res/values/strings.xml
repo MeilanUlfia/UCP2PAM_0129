@@ -14,6 +14,15 @@
     <string name="server_tidak_terhubung">Tidak dapat terhubung ke server</string>
     <string name="terjadi_kesalahan">Terjadi kesalahan, silakan coba lagi</string>
 
+    <!-- Halaman registrasi -->
+    <string name="register">Registrasi</string>
+    <string name="deskripsi_register">Buat akun untuk mengelola katalog hewan ternak</string>
+    <string name="username">Username</string>
+    <string name="btn_register">Daftar</string>
+    <string name="belum_punya_akun">Belum punya akun? Daftar</string>
+    <string name="sudah_punya_akun">Sudah punya akun? Masuk</string>
+    <string name="register_gagal">Registrasi gagal, periksa kembali data</string>
+
     <!-- Judul halaman -->
     <string name="entry_hewan">Tambah Hewan</string>
     <string name="detail_hewan">Detail Hewan</string>
