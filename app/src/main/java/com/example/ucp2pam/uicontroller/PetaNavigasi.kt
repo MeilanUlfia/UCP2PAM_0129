@@ -13,11 +13,13 @@ import com.example.ucp2pam.uicontroller.route.DestinasiEdit
 import com.example.ucp2pam.uicontroller.route.DestinasiEntry
 import com.example.ucp2pam.uicontroller.route.DestinasiHome
 import com.example.ucp2pam.uicontroller.route.DestinasiLogin
+import com.example.ucp2pam.uicontroller.route.DestinasiRegister
 import com.example.ucp2pam.view.DetailHewanScreen
 import com.example.ucp2pam.view.EditHewanScreen
 import com.example.ucp2pam.view.EntryHewanScreen
 import com.example.ucp2pam.view.HomeScreen
 import com.example.ucp2pam.view.LoginScreen
+import com.example.ucp2pam.view.RegisterScreen
 
 @Composable
 fun DataHewanApp(
@@ -45,8 +47,14 @@ fun HostNavigasi(
                     navController.navigate(DestinasiHome.route) {
                         popUpTo(DestinasiLogin.route) { inclusive = true }
                     }
-                }
+                },
+                navigateToRegister = { navController.navigate(DestinasiRegister.route) }
             )
+        }
+
+        // Registrasi, setelah berhasil kembali ke login
+        composable(DestinasiRegister.route) {
+            RegisterScreen(navigateBack = { navController.popBackStack() })
         }
 
         // Home
