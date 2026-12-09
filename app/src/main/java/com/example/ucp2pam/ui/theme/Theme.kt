@@ -1,6 +1,5 @@
 package com.example.ucp2pam.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -9,35 +8,58 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+// Warna tema mode terang
+private val LightColorScheme = lightColorScheme(
+    primary = HijauTua,
+    onPrimary = Color.White,
+    primaryContainer = HijauMuda,
+    onPrimaryContainer = HijauGelap,
+    secondary = Coklat,
+    onSecondary = Color.White,
+    secondaryContainer = CoklatMuda,
+    onSecondaryContainer = CoklatGelap,
+    tertiary = Jerami,
+    onTertiary = CoklatGelap,
+    background = LatarTerang,
+    onBackground = TeksTerang,
+    surface = LatarTerang,
+    onSurface = TeksTerang,
+    surfaceContainerHighest = KartuTerang,
+    error = MerahTerjual,
+    errorContainer = MerahMuda,
+    onErrorContainer = MerahGelap
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+// Warna tema mode gelap
+private val DarkColorScheme = darkColorScheme(
+    primary = HijauTerang,
+    onPrimary = HijauGelap,
+    primaryContainer = HijauMalam,
+    onPrimaryContainer = HijauMuda,
+    secondary = CoklatTerang,
+    onSecondary = CoklatGelap,
+    secondaryContainer = CoklatMalam,
+    onSecondaryContainer = CoklatMuda,
+    tertiary = JeramiTerang,
+    onTertiary = CoklatGelap,
+    background = LatarGelap,
+    onBackground = TeksGelap,
+    surface = LatarGelap,
+    onSurface = TeksGelap,
+    surfaceContainerHighest = KartuGelap,
+    error = MerahTerjualTerang,
+    errorContainer = MerahMalam,
+    onErrorContainer = MerahMuda
 )
 
 @Composable
 fun UCP2PAMTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    // Dimatikan agar warna TernakKU tidak diganti warna wallpaper (Android 12+)
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
