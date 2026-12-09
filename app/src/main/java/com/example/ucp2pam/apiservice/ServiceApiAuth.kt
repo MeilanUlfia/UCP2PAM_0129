@@ -2,6 +2,8 @@ package com.example.ucp2pam.apiservice
 
 import com.example.ucp2pam.modeldata.LoginRequest
 import com.example.ucp2pam.modeldata.LoginResponse
+import com.example.ucp2pam.modeldata.RegisterRequest
+import com.example.ucp2pam.modeldata.RegisterResponse
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.POST
@@ -12,4 +14,8 @@ interface ServiceApiAuth {
     // Login, menghasilkan token JWT
     @POST("auth/login")
     suspend fun login(@Body loginRequest: LoginRequest): Response<LoginResponse>
+
+    // Registrasi akun baru
+    @POST("auth/register")
+    suspend fun register(@Body registerRequest: RegisterRequest): Response<RegisterResponse>
 }
