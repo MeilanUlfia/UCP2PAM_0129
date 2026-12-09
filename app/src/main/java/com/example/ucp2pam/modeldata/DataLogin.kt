@@ -17,15 +17,37 @@ data class LoginResponse(
     val user: DataUser? = null
 )
 
-// Data user yang login
+// Data yang dikirim saat registrasi
+@Serializable
+data class RegisterRequest(
+    val username: String,
+    val email: String,
+    val password: String
+)
+
+// Response registrasi berhasil: { message, data }
+@Serializable
+data class RegisterResponse(
+    val message: String,
+    val data: DataUser? = null
+)
+
+// Data user
 @Serializable
 data class DataUser(
     val id: String,
     val username: String
 )
 
-// Response error dari backend: { message }
+// Response error dari backend: { message } atau { errors: [ { msg } ] }
 @Serializable
 data class PesanError(
-    val message: String = ""
+    val message: String = "",
+    val errors: List<DetailError> = listOf()
+)
+
+// Satu pesan error validasi dari backend
+@Serializable
+data class DetailError(
+    val msg: String = ""
 )
